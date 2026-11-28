@@ -11,6 +11,7 @@ import {
 
 import StatusBadge from "../components/StatusBadge";
 import { useSaved } from "../context/SavedContext";
+import { COLORS } from "../theme/colors";
 
 export default function DetailScreen({ route }) {
   const { character } = route.params;
@@ -19,100 +20,242 @@ export default function DetailScreen({ route }) {
 
   const saved = isSaved(character.id);
 
+  const characterInfo = [
+    {
+      label: "Tür",
+      value: character.species,
+    },
+    {
+      label: "Cinsiyet",
+      value: character.gender,
+    },
+    {
+      label: "Köken",
+      value: character.origin.name,
+    },
+    {
+      label: "Konum",
+      value: character.location.name,
+    },
+    {
+      label: "Bölüm sayısı",
+      value: character.episode.length,
+    },
+  ];
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Image
-        source={{ uri: character.image }}
-        style={styles.image}
-      />
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.profile}>
 
-      <Text style={styles.name}>{character.name}</Text>
+        <View style={styles.imageFrame}>
+          <Image
+            source={{ uri: character.image }}
+            style={styles.image}
+          />
+        </View>
 
-      <StatusBadge status={character.status} />
+        <Text style={styles.subtitle}>
+          CHARACTER ARCHIVE
+        </Text>
+
+        <Text style={styles.name}>
+          {character.name}
+        </Text>
+
+        <View style={styles.badgeContainer}>
+          <StatusBadge status={character.status} />
+        </View>
+
+      </View>
+
+      <Text style={styles.sectionTitle}>
+        KARAKTER BİLGİLERİ
+      </Text>
 
       <View style={styles.infoContainer}>
-        <Text style={styles.info}>
-          Tür: {character.species}
-        </Text>
+        {characterInfo.map((item, index) => (
+          <View
+            key={item.label}
+            style={[
+              styles.infoRow,
+              index !== characterInfo.length - 1 &&
+                styles.infoBorder,
+            ]}
+          >
+            <Text style={styles.infoLabel}>
+              {item.label}
+            </Text>
 
-        <Text style={styles.info}>
-          Cinsiyet: {character.gender}
-        </Text>
-
-        <Text style={styles.info}>
-          Köken: {character.origin.name}
-        </Text>
-
-        <Text style={styles.info}>
-          Konum: {character.location.name}
-        </Text>
-
-        <Text style={styles.info}>
-          Bölüm sayısı: {character.episode.length}
-        </Text>
+            <Text style={styles.infoValue}>
+              {item.value}
+            </Text>
+          </View>
+        ))}
       </View>
 
       <TouchableOpacity
         disabled={!isReady}
+        activeOpacity={0.8}
         style={[
           styles.button,
-          saved && styles.removeButton,
-          !isReady && { opacity: 0.5 },
+          saved && styles.savedButton,
+          !isReady && styles.disabledButton,
         ]}
         onPress={() => toggleSaved(character)}
       >
-        <Text style={styles.buttonText}>
-          {saved ? "Kaydedilenlerden çıkar" : "Kaydet"}
+        <Text
+          style={[
+            styles.buttonText,
+            saved && styles.savedButtonText,
+          ]}
+        >
+          {saved
+            ? "✓ Kaydedilenlerden çıkar"
+            : "+ Karakteri Kaydet"}
         </Text>
       </TouchableOpacity>
+
+      <Text style={styles.footer}>
+        Veri kaynağı: Rick and Morty API
+      </Text>
+
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+
   container: {
     padding: 20,
-    alignItems: "center",
-    backgroundColor: "#f1f5f9",
+    paddingBottom: 35,
     flexGrow: 1,
   },
-  image: {
-    width: 220,
-    height: 220,
-    borderRadius: 15,
-    marginBottom: 15,
+
+  profile: {
+    alignItems: "center",
+    marginTop: 10,
+    marginBottom: 30,
   },
+
+  imageFrame: {
+    padding: 5,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: COLORS.primary,
+    backgroundColor: COLORS.card,
+    marginBottom: 22,
+  },
+
+  image: {
+    width: 210,
+    height: 210,
+    borderRadius: 17,
+  },
+
+  subtitle: {
+    color: COLORS.primary,
+    fontSize: 11,
+    fontWeight: "bold",
+    letterSpacing: 3,
+    marginBottom: 8,
+  },
+
   name: {
-    fontSize: 25,
+    color: COLORS.text,
+    fontSize: 28,
     fontWeight: "bold",
     textAlign: "center",
-    marginBottom: 10,
-  },
-  infoContainer: {
-    width: "100%",
-    backgroundColor: "#ffffff",
-    padding: 18,
-    borderRadius: 10,
-    marginTop: 20,
-  },
-  info: {
-    fontSize: 16,
     marginBottom: 12,
   },
-  button: {
-    width: "100%",
-    backgroundColor: "#16a34a",
-    padding: 15,
-    borderRadius: 10,
-    marginTop: 20,
+
+  badgeContainer: {
     alignItems: "center",
   },
-  removeButton: {
-    backgroundColor: "#dc2626",
+
+  sectionTitle: {
+    color: COLORS.primary,
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 2,
+    marginBottom: 12,
   },
+
+  infoContainer: {
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: 16,
+  },
+
+  infoRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 16,
+  },
+
+  infoBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+  },
+
+  infoLabel: {
+    flex: 1,
+    color: COLORS.textSecondary,
+    fontSize: 14,
+  },
+
+  infoValue: {
+    flex: 1,
+    color: COLORS.text,
+    fontSize: 15,
+    fontWeight: "600",
+    textAlign: "right",
+    marginLeft: 15,
+  },
+
+  button: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 12,
+    paddingVertical: 17,
+    alignItems: "center",
+    marginTop: 25,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+  },
+
   buttonText: {
-    color: "#ffffff",
+    color: COLORS.background,
     fontSize: 16,
     fontWeight: "bold",
+  },
+
+  savedButton: {
+    backgroundColor: COLORS.card,
+    borderColor: COLORS.dead,
+  },
+
+  savedButtonText: {
+    color: COLORS.dead,
+  },
+
+  disabledButton: {
+    opacity: 0.5,
+  },
+
+  footer: {
+    color: COLORS.textSecondary,
+    fontSize: 12,
+    textAlign: "center",
+    marginTop: 24,
   },
 });
