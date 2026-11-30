@@ -1,5 +1,6 @@
 
 import React from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   View,
   Text,
@@ -32,7 +33,7 @@ export default function SavedScreen({ navigation }) {
   }
 
   return (
-    <View style={styles.container}>
+<SafeAreaView style={styles.container} edges={["top"]}>
 
       <View style={styles.header}>
         <Text style={styles.subtitle}>
@@ -117,8 +118,7 @@ export default function SavedScreen({ navigation }) {
         }
       />
 
-    </View>
-  );
+</SafeAreaView>  );
 }
 
 const styles = StyleSheet.create({

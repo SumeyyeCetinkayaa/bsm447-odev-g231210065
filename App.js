@@ -1,27 +1,84 @@
 
 import React from "react";
 
-import { NavigationContainer } from "@react-navigation/native";
+import {
+  NavigationContainer,
+  DarkTheme,
+} from "@react-navigation/native";
+
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
+import { Ionicons } from "@expo/vector-icons";
 
 import ListScreen from "./screens/ListScreen";
 import DetailScreen from "./screens/DetailScreen";
 import SavedScreen from "./screens/SavedScreen";
 
 import { SavedProvider } from "./context/SavedContext";
+import { COLORS } from "./theme/colors";
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
+const AppTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    primary: COLORS.primary,
+    background: COLORS.background,
+    card: COLORS.card,
+    text: COLORS.text,
+    border: COLORS.border,
+    notification: COLORS.dead,
+  },
+};
+
 function MainTabs() {
   return (
     <Tab.Navigator
-      screenOptions={{
-        tabBarActiveTintColor: "#16a34a",
-        tabBarInactiveTintColor: "#64748b",
-      }}
+      screenOptions={({ route }) => ({
+        headerShown: false,
+
+        tabBarActiveTintColor: COLORS.primary,
+        tabBarInactiveTintColor: COLORS.textSecondary,
+
+        tabBarStyle: {
+          backgroundColor: COLORS.card,
+          borderTopColor: COLORS.border,
+          borderTopWidth: 1,
+          paddingTop: 8,
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: "600",
+          marginBottom: 4,
+        },
+
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+
+          if (route.name === "List") {
+            iconName = focused
+              ? "people"
+              : "people-outline";
+          } else if (route.name === "Saved") {
+            iconName = focused
+              ? "bookmark"
+              : "bookmark-outline";
+          }
+
+          return (
+            <Ionicons
+              name={iconName}
+              size={size}
+              color={color}
+            />
+          );
+        },
+      })}
     >
       <Tab.Screen
         name="List"
@@ -48,8 +105,34 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SavedProvider>
-        <NavigationContainer>
-          <Stack.Navigator>
+
+        <StatusBar style="light" />
+
+        <NavigationContainer theme={AppTheme}>
+          <Stack.Navigator
+            screenOptions={{
+              headerStyle: {
+                backgroundColor: COLORS.background,
+              },
+
+              headerTintColor: COLORS.primary,
+
+              headerTitleStyle: {
+                fontWeight: "bold",
+                fontSize: 17,
+                color: COLORS.text,
+              },
+
+              headerShadowVisible: false,
+              headerTitleAlign: "center",
+
+              contentStyle: {
+                backgroundColor: COLORS.background,
+              },
+
+              animation: "slide_from_right",
+            }}
+          >
             <Stack.Screen
               name="MainTabs"
               component={MainTabs}
@@ -67,6 +150,7 @@ export default function App() {
             />
           </Stack.Navigator>
         </NavigationContainer>
+
       </SavedProvider>
     </SafeAreaProvider>
   );

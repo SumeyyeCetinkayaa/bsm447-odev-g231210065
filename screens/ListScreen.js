@@ -1,5 +1,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   View,
   Text,
@@ -104,8 +105,8 @@ export default function ListScreen({ navigation }) {
 }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
+<SafeAreaView style={styles.container} edges={["top"]}>
+        <View style={styles.header}>
   <Text style={styles.subtitle}>RICK & MORTY</Text>
 
   <Text style={styles.title}>Dead Archive</Text>
@@ -151,8 +152,7 @@ export default function ListScreen({ navigation }) {
           <Text style={styles.empty}>Karakter bulunamadı.</Text>
         }
       />
-    </View>
-  );
+</SafeAreaView>  );
 }
 
 const styles = StyleSheet.create({
