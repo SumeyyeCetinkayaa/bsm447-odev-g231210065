@@ -16,7 +16,7 @@ import ListScreen from "./screens/ListScreen";
 import DetailScreen from "./screens/DetailScreen";
 import SavedScreen from "./screens/SavedScreen";
 
-import { SavedProvider } from "./context/SavedContext";
+import { SavedProvider, useSaved } from "./context/SavedContext";
 import { COLORS } from "./theme/colors";
 
 const Stack = createNativeStackNavigator();
@@ -36,6 +36,8 @@ const AppTheme = {
 };
 
 function MainTabs() {
+  const { savedCharacters } = useSaved();
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -95,6 +97,18 @@ function MainTabs() {
         options={{
           title: "Kaydedilenler",
           tabBarLabel: "Kaydedilenler",
+
+          tabBarBadge:
+            savedCharacters.length > 0
+              ? savedCharacters.length
+              : undefined,
+
+          tabBarBadgeStyle: {
+            backgroundColor: COLORS.primary,
+            color: COLORS.background,
+            fontSize: 11,
+            fontWeight: "bold",
+          },
         }}
       />
     </Tab.Navigator>
