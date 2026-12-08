@@ -4,6 +4,7 @@ import {
   View,
   Text,
   Image,
+  Alert,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
@@ -19,6 +20,28 @@ export default function DetailScreen({ route }) {
   const { toggleSaved, isSaved, isReady } = useSaved();
 
   const saved = isSaved(character.id);
+
+  function handleSavePress() {
+  if (saved) {
+    Alert.alert(
+      "Kaydı kaldır",
+      `${character.name} kaydedilenlerden çıkarılsın mı?`,
+      [
+        {
+          text: "Vazgeç",
+          style: "cancel",
+        },
+        {
+          text: "Çıkar",
+          style: "destructive",
+          onPress: () => toggleSaved(character),
+        },
+      ]
+    );
+  } else {
+    toggleSaved(character);
+  }
+}
 
   const characterInfo = [
     {
@@ -105,7 +128,7 @@ export default function DetailScreen({ route }) {
           saved && styles.savedButton,
           !isReady && styles.disabledButton,
         ]}
-        onPress={() => toggleSaved(character)}
+        onPress={handleSavePress}
       >
         <Text
           style={[
