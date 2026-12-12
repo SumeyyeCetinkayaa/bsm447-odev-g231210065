@@ -1,11 +1,14 @@
+// karakterlerin yaşam durumunu renkli bir rozet şeklinde gösteren bileşen
+//yeşil kırmızı gri
 
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { COLORS } from "../theme/colors";
 
-export default function StatusBadge({ status }) {
+export default function StatusBadge({ status }) { //karakterin yaşam durumuna göre rozetin rengini belirler
   let color = COLORS.unknown;
 
+  //karakterin yaşam durumuna göre rozetin rengini belirler
   if (status === "Alive") {
     color = COLORS.alive;
   } else if (status === "Dead") {
@@ -16,7 +19,7 @@ export default function StatusBadge({ status }) {
     <View
       style={[
         styles.badge,
-        { backgroundColor: color + "20" },
+        { backgroundColor: color + "20" }, //20 eklenmesi ile transparanlık sağlandı
       ]}
     >
       <View

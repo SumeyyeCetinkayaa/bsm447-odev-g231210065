@@ -1,4 +1,4 @@
-
+// apiden gelen bir karakterin adını ve yaşam durumunu gösteren bir kart bileşeni
 import React from "react";
 import {
   View,
@@ -13,7 +13,7 @@ import { COLORS } from "../theme/colors";
 
 export default function CharacterCard({ character, onPress }) {
   return (
-    <TouchableOpacity
+    <TouchableOpacity //kartın tıklanabilir olmasını sağlar
       style={styles.card}
       onPress={onPress}
       activeOpacity={0.7}

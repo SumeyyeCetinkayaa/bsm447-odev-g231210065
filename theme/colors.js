@@ -1,3 +1,7 @@
+/*
+uygulamanın merkezi renk paletini tanımlar. 
+uygulamada kullanılan renklerin tek bir noktadan yönetilmesi. 
+*/
 
 export const COLORS = {
   background: "#0B111B",

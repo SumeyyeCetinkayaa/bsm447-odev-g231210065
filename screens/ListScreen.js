@@ -1,4 +1,4 @@
-
+//uygulamanın ana listeleme ekranı 
 import React, { useEffect, useRef, useState } from "react";
 
 import {
@@ -35,7 +35,7 @@ export default function ListScreen({ navigation }) {
   const requestId = useRef(0);
   const requestInProgress = useRef(false);
 
-  async function loadCharacters(
+  async function loadCharacters(   //apiden karakterleri çeker ve listeyi günceller
     searchText = "",
     isRefresh = false
   ) {
@@ -80,7 +80,7 @@ export default function ListScreen({ navigation }) {
     }
   }
 
-  useEffect(() => {
+  useEffect(() => {//arama metni değiştiğinde karakterleri yükler
     const timer = setTimeout(() => {
       loadCharacters(search);
     }, 500);

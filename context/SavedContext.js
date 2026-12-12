@@ -1,4 +1,4 @@
-
+//kaydedilen karakterleri yönetilmesini ve telefona kaydedilmesini sağlayan context
 import React, { createContext, useContext, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -10,13 +10,13 @@ export function SavedProvider({ children }) {
   const [savedCharacters, setSavedCharacters] = useState([]);
   const [isReady, setIsReady] = useState(false);
 
-  useEffect(() => {
+  useEffect(() => { //uygulama başlatıldığında kaydedilen karakterleri yükler
     loadSavedCharacters();
   }, []);
 
   async function loadSavedCharacters() {
     try {
-      const data = await AsyncStorage.getItem(STORAGE_KEY);
+      const data = await AsyncStorage.getItem(STORAGE_KEY);// karakterlerin cihazda kalıcı olarak saklanmasını sağlar
 
       if (data !== null) {
         setSavedCharacters(JSON.parse(data));
@@ -28,7 +28,7 @@ export function SavedProvider({ children }) {
     }
   }
 
-  async function toggleSaved(character) {
+  async function toggleSaved(character) {//karakter kaydedilmişse kaydı kaldırır, kaydedilmemişse kaydeder
     if (!isReady) return;
 
     const exists = savedCharacters.some(
@@ -57,7 +57,7 @@ export function SavedProvider({ children }) {
     }
   }
 
-  function isSaved(id) {
+  function isSaved(id) {//karakterin idsine göre kaydedilip kaydedilmediğini kontrol eder
     return savedCharacters.some((item) => item.id === id);
   }
 

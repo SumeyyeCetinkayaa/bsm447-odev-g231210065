@@ -22,6 +22,7 @@ import { COLORS } from "./theme/colors";
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
+// Uygulamanın ana teması, renk paletini ve stilini tanımlar
 const AppTheme = {
   ...DarkTheme,
   colors: {
@@ -34,53 +35,59 @@ const AppTheme = {
     notification: COLORS.dead,
   },
 };
-
+// Ana sekme navigasyonu, karakter listesi ve kaydedilenler ekranlarını içerir
 function MainTabs() {
   const { savedCharacters } = useSaved();
 
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
-        headerShown: false,
+  headerShown: false,
 
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textSecondary,
+  tabBarActiveTintColor: COLORS.primary,
+  tabBarInactiveTintColor: COLORS.textSecondary,
 
-        tabBarStyle: {
-          backgroundColor: COLORS.card,
-          borderTopColor: COLORS.border,
-          borderTopWidth: 1,
-          paddingTop: 8,
-        },
+  tabBarStyle: {
+    backgroundColor: COLORS.card,
+    borderTopColor: COLORS.border,
+    borderTopWidth: 1,
+    height: 78,
+    paddingTop: 8,
+    paddingBottom: 8,
+  },
 
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: "600",
-          marginBottom: 4,
-        },
+  tabBarLabelStyle: {
+    fontSize: 12,
+    fontWeight: "600",
+    marginBottom: 2,
+  },
 
-        tabBarIcon: ({ focused, color, size }) => {
-          let iconName;
+  tabBarItemStyle: {
+    paddingVertical: 4,
+  },
 
-          if (route.name === "List") {
-            iconName = focused
-              ? "people"
-              : "people-outline";
-          } else if (route.name === "Saved") {
-            iconName = focused
-              ? "bookmark"
-              : "bookmark-outline";
-          }
+  tabBarIconStyle: {
+    marginTop: 2,
+  },
 
-          return (
-            <Ionicons
-              name={iconName}
-              size={size}
-              color={color}
-            />
-          );
-        },
-      })}
+  tabBarIcon: ({ focused, color, size }) => {
+    let iconName;
+
+    if (route.name === "List") {
+      iconName = focused ? "people" : "people-outline";
+    } else if (route.name === "Saved") {
+      iconName = focused ? "bookmark" : "bookmark-outline";
+    }
+
+    return (
+      <Ionicons
+        name={iconName}
+        size={size}
+        color={color}
+      />
+    );
+  },
+})}
     >
       <Tab.Screen
         name="List"

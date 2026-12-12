@@ -1,4 +1,4 @@
-
+//kullanıcının kaydettiği karakterleri listeleyen ekran
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
